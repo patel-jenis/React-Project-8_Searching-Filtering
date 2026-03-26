@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { FiTrash2 } from "react-icons/fi";
+import { HiArrowNarrowDown, HiArrowNarrowUp } from "react-icons/hi";
 import { Link } from "react-router-dom";
 
 const View = () => {
@@ -70,6 +71,38 @@ const View = () => {
         return matchesSearch && matchesDepartment;
     });
 
+    const handleAscBySalary = () => {
+        const sortedList = [...employees].sort((a, b) => {
+            return a.salary - b.salary;
+        })
+
+        setEmployees(sortedList);
+    }
+
+    const handleDesBySalary = () => {
+        const sortedList = [...employees].sort((a, b) => {
+            return b.salary - a.salary;
+        })
+
+        setEmployees(sortedList);
+    }
+
+    const handleAscByName = () => {
+        const sortedList = [...employees].sort((a, b) => {
+            return a.name.localeCompare(b.name);
+        })
+
+        setEmployees(sortedList);
+    }
+
+    const handleDesByName = () => {
+        const sortedList = [...employees].sort((a, b) => {
+            return b.name.localeCompare(a.name);
+        })
+
+        setEmployees(sortedList);
+    }
+
     return (
         <>
             <div className="gradient">
@@ -123,10 +156,30 @@ const View = () => {
                             <table className="min-w-[600px] w-full text-sm sm:text-base">
                                 <thead>
                                     <tr className="bg-gray-100 text-gray-700">
-                                        <th className="p-3">Name</th>
+                                        <th className="p-3">
+                                            <div className="flex items-center justify-center gap-1">
+                                                <button onClick={handleAscByName} className="text-gray-500 hover:text-blue-600 transition" title="Sort Ascending">
+                                                    <HiArrowNarrowUp size={16} />
+                                                </button>
+                                                <span className="font-medium">Name</span>
+                                                <button onClick={handleDesByName} className="text-gray-500 hover:text-blue-600 transition" title="Sort Descending">
+                                                    <HiArrowNarrowDown size={16} />
+                                                </button>
+                                            </div>
+                                        </th>
                                         <th className="p-3">Email</th>
                                         <th className="p-3">Department</th>
-                                        <th className="p-3">Salary</th>
+                                        <th className="p-3">
+                                            <div className="flex items-center justify-center gap-1">
+                                                <button onClick={handleAscBySalary} className="text-gray-500 hover:text-blue-600 transition" title="Sort Ascending">
+                                                    <HiArrowNarrowUp size={16} />
+                                                </button>
+                                                <span className="font-medium">Salary</span>
+                                                <button onClick={handleDesBySalary} className="text-gray-500 hover:text-blue-600 transition" title="Sort Descending">
+                                                    <HiArrowNarrowDown size={16} />
+                                                </button>
+                                            </div>
+                                        </th>
                                         <th className="p-3">Action</th>
                                     </tr>
                                 </thead>
